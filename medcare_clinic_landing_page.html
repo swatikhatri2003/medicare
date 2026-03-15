@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedCare Clinic</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1a6eb5;
+    --primary-light: #e8f4fd;
+    --accent: #2cb67d;
+    --accent-light: #e6f7f0;
+    --dark: #1a2a3a;
+    --muted: #6b7c93;
+    --white: #ffffff;
+    --section-bg: #f7fbff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; color: var(--dark); overflow-x: hidden; }
+
+  /* NAV */
+  nav.navbar { background: rgba(255,255,255,0.97); backdrop-filter: blur(10px); box-shadow: 0 1px 20px rgba(26,110,181,0.08); position: sticky; top: 0; z-index: 1000; transition: all 0.3s; }
+  .navbar-brand span { color: var(--primary); font-weight: 700; font-size: 1.4rem; }
+  .navbar-brand small { color: var(--accent); font-size: 0.75rem; display: block; letter-spacing: 1px; }
+  .nav-link { color: var(--dark) !important; font-weight: 500; font-size: 0.9rem; padding: 0.5rem 1rem !important; transition: color 0.2s; }
+  .nav-link:hover { color: var(--primary) !important; }
+  .btn-nav { background: var(--primary); color: white !important; border-radius: 25px; padding: 0.4rem 1.2rem !important; font-size: 0.85rem !important; }
+  .btn-nav:hover { background: #155a96; }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, #e8f4fd 0%, #f0fdf7 50%, #e8f4fd 100%); min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -50%; right: -20%; width: 600px; height: 600px; border-radius: 50%; background: rgba(44,182,125,0.06); }
+  .hero::after { content: ''; position: absolute; bottom: -30%; left: -10%; width: 400px; height: 400px; border-radius: 50%; background: rgba(26,110,181,0.06); }
+  .hero-badge { background: var(--accent-light); color: var(--accent); border-radius: 25px; padding: 0.4rem 1rem; font-size: 0.8rem; font-weight: 600; display: inline-block; margin-bottom: 1.5rem; border: 1px solid rgba(44,182,125,0.2); }
+  .hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; color: var(--dark); line-height: 1.2; margin-bottom: 1.2rem; }
+  .hero h1 span { color: var(--primary); }
+  .hero p { color: var(--muted); font-size: 1.1rem; line-height: 1.7; margin-bottom: 2rem; max-width: 500px; }
+  .btn-primary-custom { background: var(--primary); color: white; border: none; border-radius: 30px; padding: 0.8rem 2rem; font-weight: 600; font-size: 0.95rem; transition: all 0.3s; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-primary-custom:hover { background: #155a96; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(26,110,181,0.3); color: white; }
+  .btn-outline-custom { background: transparent; color: var(--accent); border: 2px solid var(--accent); border-radius: 30px; padding: 0.8rem 2rem; font-weight: 600; font-size: 0.95rem; transition: all 0.3s; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-outline-custom:hover { background: var(--accent); color: white; transform: translateY(-2px); }
+  .hero-img-wrapper { position: relative; }
+  .hero-img-wrapper .doctor-card { background: white; border-radius: 20px; padding: 1.5rem; box-shadow: 0 20px 60px rgba(26,110,181,0.12); position: relative; overflow: hidden; }
+  .hero-img-wrapper .doctor-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--primary), var(--accent)); }
+  .doctor-avatar { width: 280px; height: 320px; background: linear-gradient(135deg, var(--primary-light), var(--accent-light)); border-radius: 15px; display: flex; align-items: center; justify-content: center; margin: 0 auto; overflow: hidden; }
+  .doctor-avatar i { font-size: 8rem; color: var(--primary); opacity: 0.7; }
+  .stat-badge { background: white; border-radius: 12px; padding: 0.7rem 1rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1); position: absolute; display: flex; align-items: center; gap: 8px; animation: float 3s ease-in-out infinite; }
+  .stat-badge.s1 { top: 20px; right: -20px; animation-delay: 0s; }
+  .stat-badge.s2 { bottom: 80px; left: -20px; animation-delay: 1.5s; }
+  .stat-badge .num { font-size: 1.2rem; font-weight: 700; color: var(--primary); }
+  .stat-badge .lbl { font-size: 0.7rem; color: var(--muted); }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+  /* TRUST BAR */
+  .trust-bar { background: var(--primary); color: white; padding: 1.2rem 0; }
+  .trust-item { display: flex; align-items: center; gap: 10px; justify-content: center; }
+  .trust-item i { font-size: 1.3rem; opacity: 0.8; }
+  .trust-item span { font-size: 0.85rem; font-weight: 500; }
+
+  /* SECTION STYLES */
+  section { padding: 90px 0; }
+  .section-label { color: var(--accent); font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .section-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; color: var(--dark); margin-bottom: 1rem; }
+  .section-title span { color: var(--primary); }
+  .section-sub { color: var(--muted); line-height: 1.7; max-width: 550px; }
+  .divider { width: 50px; height: 4px; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 2px; margin: 1rem 0 1.5rem; }
+
+  /* ABOUT */
+  .about-section { background: var(--white); }
+  .about-icon-box { background: var(--primary-light); border-radius: 15px; padding: 1.2rem; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+  .about-icon-box i { font-size: 1.8rem; color: var(--primary); }
+  .mission-card { background: var(--section-bg); border-radius: 15px; border-left: 4px solid var(--primary); padding: 1.5rem; margin-bottom: 1rem; }
+  .mission-card h5 { color: var(--primary); font-weight: 700; margin-bottom: 0.5rem; }
+  .mission-card p { color: var(--muted); font-size: 0.9rem; margin: 0; }
+  .about-visual { background: linear-gradient(135deg, var(--primary-light), var(--accent-light)); border-radius: 20px; padding: 2rem; text-align: center; position: relative; overflow: hidden; min-height: 350px; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+  .about-visual i { font-size: 6rem; color: var(--primary); opacity: 0.4; margin-bottom: 1rem; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .about-stat { background: white; border-radius: 12px; padding: 1.2rem; text-align: center; box-shadow: 0 4px 15px rgba(26,110,181,0.08); }
+  .about-stat .num { font-size: 2rem; font-weight: 800; color: var(--primary); }
+  .about-stat .lbl { font-size: 0.78rem; color: var(--muted); }
+
+  /* DOCTOR */
+  .doctor-section { background: var(--section-bg); }
+  .doc-card { background: white; border-radius: 20px; box-shadow: 0 15px 40px rgba(26,110,181,0.1); overflow: hidden; position: relative; }
+  .doc-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, var(--primary), var(--accent)); }
+  .doc-photo { width: 180px; height: 180px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-light), var(--accent-light)); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; border: 4px solid white; box-shadow: 0 8px 25px rgba(26,110,181,0.15); }
+  .doc-photo i { font-size: 5rem; color: var(--primary); }
+  .doc-name { font-size: 1.5rem; font-weight: 800; color: var(--dark); text-align: center; }
+  .doc-qual { color: var(--primary); font-weight: 600; text-align: center; margin-bottom: 0.5rem; }
+  .doc-spec { background: var(--accent-light); color: var(--accent); border-radius: 20px; padding: 0.3rem 1rem; font-size: 0.8rem; font-weight: 600; display: inline-block; }
+  .exp-badge { display: flex; align-items: center; gap: 8px; background: var(--primary-light); border-radius: 10px; padding: 0.8rem 1rem; }
+  .exp-badge i { color: var(--primary); font-size: 1.2rem; }
+  .exp-badge .num { font-weight: 700; color: var(--primary); font-size: 1.1rem; }
+  .exp-badge .lbl { color: var(--muted); font-size: 0.8rem; }
+  .expertise-tag { background: var(--section-bg); border: 1px solid rgba(26,110,181,0.15); color: var(--primary); border-radius: 8px; padding: 0.4rem 0.8rem; font-size: 0.82rem; font-weight: 500; display: inline-block; margin: 3px; }
+
+  /* SERVICES */
+  .services-section { background: var(--white); }
+  .service-card { background: white; border-radius: 16px; padding: 1.8rem; border: 1px solid rgba(26,110,181,0.08); transition: all 0.3s; cursor: default; height: 100%; }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(26,110,181,0.12); border-color: rgba(26,110,181,0.2); }
+  .service-icon { width: 60px; height: 60px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem; }
+  .service-icon i { font-size: 1.6rem; }
+  .service-card h5 { font-weight: 700; color: var(--dark); margin-bottom: 0.5rem; }
+  .service-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.6; margin: 0; }
+
+  /* TESTIMONIALS */
+  .testimonials-section { background: var(--section-bg); }
+  .review-card { background: white; border-radius: 16px; padding: 1.8rem; box-shadow: 0 5px 25px rgba(26,110,181,0.07); transition: all 0.3s; height: 100%; position: relative; }
+  .review-card:hover { transform: translateY(-4px); box-shadow: 0 15px 40px rgba(26,110,181,0.12); }
+  .review-card::before { content: '\201C'; position: absolute; top: 12px; right: 20px; font-size: 4rem; color: var(--primary); opacity: 0.1; font-family: Georgia; line-height: 1; }
+  .stars { color: #f59e0b; font-size: 1rem; margin-bottom: 0.8rem; }
+  .review-text { color: #4a5568; font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.2rem; }
+  .reviewer { display: flex; align-items: center; gap: 12px; }
+  .reviewer-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--primary-light); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--primary); font-size: 1rem; }
+  .reviewer-name { font-weight: 700; color: var(--dark); font-size: 0.9rem; }
+  .reviewer-tag { color: var(--muted); font-size: 0.78rem; }
+
+  /* TIMINGS */
+  .timings-section { background: var(--white); }
+  .timing-card { background: white; border-radius: 16px; box-shadow: 0 8px 30px rgba(26,110,181,0.08); overflow: hidden; }
+  .timing-header { background: linear-gradient(135deg, var(--primary), #2196f3); color: white; padding: 1.5rem; text-align: center; }
+  .timing-header i { font-size: 2rem; margin-bottom: 0.5rem; }
+  .timing-row { display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 1.5rem; border-bottom: 1px solid rgba(0,0,0,0.04); }
+  .timing-row:last-child { border-bottom: none; }
+  .timing-row .day { font-weight: 600; color: var(--dark); font-size: 0.9rem; }
+  .timing-row .time { font-size: 0.85rem; color: var(--muted); }
+  .badge-open { background: var(--accent-light); color: var(--accent); border-radius: 20px; padding: 0.25rem 0.8rem; font-size: 0.75rem; font-weight: 700; }
+  .badge-closed { background: #fee2e2; color: #dc2626; border-radius: 20px; padding: 0.25rem 0.8rem; font-size: 0.75rem; font-weight: 700; }
+  .emergency-box { background: linear-gradient(135deg, var(--accent-light), var(--primary-light)); border-radius: 16px; padding: 2rem; text-align: center; border: 2px dashed rgba(44,182,125,0.3); }
+
+  /* CONTACT */
+  .contact-section { background: var(--section-bg); }
+  .contact-card { background: white; border-radius: 16px; padding: 1.5rem; box-shadow: 0 5px 20px rgba(26,110,181,0.07); display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; transition: all 0.3s; }
+  .contact-card:hover { transform: translateX(5px); box-shadow: 0 10px 30px rgba(26,110,181,0.12); }
+  .contact-icon { width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .contact-icon i { font-size: 1.3rem; }
+  .contact-info h6 { font-weight: 700; color: var(--dark); margin-bottom: 0.2rem; font-size: 0.9rem; }
+  .contact-info p, .contact-info a { color: var(--muted); font-size: 0.88rem; margin: 0; text-decoration: none; }
+  .contact-info a:hover { color: var(--primary); }
+  .map-container { background: linear-gradient(135deg, var(--primary-light), var(--accent-light)); border-radius: 16px; height: 250px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 1rem; border: 2px solid rgba(26,110,181,0.1); }
+  .map-container i { font-size: 3rem; color: var(--primary); }
+  .map-container p { color: var(--muted); font-size: 0.9rem; text-align: center; }
+
+  /* APPOINTMENT */
+  .appt-section { background: linear-gradient(135deg, var(--primary) 0%, #1e5fa3 50%, #155a96 100%); color: white; }
+  .appt-section .section-label { color: rgba(255,255,255,0.7); }
+  .appt-section .section-title { color: white; }
+  .appt-section .section-sub { color: rgba(255,255,255,0.8); }
+  .appt-form { background: white; border-radius: 20px; padding: 2.5rem; box-shadow: 0 25px 60px rgba(0,0,0,0.15); }
+  .form-label-custom { font-weight: 600; color: var(--dark); font-size: 0.88rem; margin-bottom: 0.4rem; }
+  .form-control-custom { border: 1.5px solid rgba(26,110,181,0.15); border-radius: 10px; padding: 0.7rem 1rem; font-size: 0.9rem; transition: border-color 0.2s; width: 100%; outline: none; }
+  .form-control-custom:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(26,110,181,0.1); }
+  .appt-info { color: white; }
+  .appt-feature { display: flex; align-items: center; gap: 12px; margin-bottom: 1.2rem; }
+  .appt-feature .icon { width: 40px; height: 40px; background: rgba(255,255,255,0.15); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .appt-feature .icon i { font-size: 1.1rem; }
+  .appt-feature .text h6 { font-weight: 700; margin: 0 0 2px; font-size: 0.9rem; }
+  .appt-feature .text p { margin: 0; opacity: 0.75; font-size: 0.82rem; }
+
+  /* WHY CHOOSE US */
+  .why-section { background: var(--white); }
+  .why-card { background: var(--section-bg); border-radius: 16px; padding: 2rem; text-align: center; transition: all 0.3s; border: 1px solid rgba(26,110,181,0.06); height: 100%; }
+  .why-card:hover { background: white; box-shadow: 0 15px 40px rgba(26,110,181,0.1); transform: translateY(-5px); }
+  .why-icon { width: 70px; height: 70px; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.2rem; }
+  .why-icon i { font-size: 1.8rem; }
+  .why-card h5 { font-weight: 700; color: var(--dark); margin-bottom: 0.5rem; }
+  .why-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.6; margin: 0; }
+
+  /* FOOTER */
+  footer { background: var(--dark); color: rgba(255,255,255,0.8); padding: 60px 0 30px; }
+  footer h5 { color: white; font-weight: 700; margin-bottom: 1.2rem; }
+  footer p { font-size: 0.88rem; line-height: 1.7; color: rgba(255,255,255,0.6); }
+  footer a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+  footer a:hover { color: var(--accent); }
+  .footer-link { display: block; margin-bottom: 0.5rem; }
+  .footer-social a { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.08); margin-right: 8px; font-size: 1rem; transition: all 0.3s; }
+  .footer-social a:hover { background: var(--primary); color: white; transform: translateY(-3px); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 2rem; margin-top: 2.5rem; text-align: center; font-size: 0.82rem; color: rgba(255,255,255,0.4); }
+  .footer-brand span { color: white; font-size: 1.3rem; font-weight: 800; }
+  .footer-brand small { color: var(--accent); font-size: 0.7rem; display: block; }
+
+  /* ANIMATIONS */
+  .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+  .fade-left { opacity: 0; transform: translateX(-30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-left.visible { opacity: 1; transform: translateX(0); }
+  .fade-right { opacity: 0; transform: translateX(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    section { padding: 60px 0; }
+    .hero { min-height: auto; padding: 100px 0 60px; }
+    .stat-badge.s1, .stat-badge.s2 { display: none; }
+    .doctor-avatar { width: 200px; height: 230px; }
+    .appt-form { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+      <div style="width:38px;height:38px;background:var(--primary);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+        <i class="bi bi-heart-pulse-fill" style="color:white;font-size:1.1rem;"></i>
+      </div>
+      <div>
+        <span>MedCare</span><span style="color:var(--accent);">+</span>
+        <small style="color:var(--muted);font-size:0.65rem;letter-spacing:1px;">CLINIC & HEALTHCARE</small>
+      </div>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="bi bi-list" style="font-size:1.5rem;"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#doctor">Doctor</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item"><a class="nav-link btn-nav" href="#appointment">Book Appointment</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6 fade-left">
+        <div class="hero-badge"><i class="bi bi-award-fill me-1"></i> Trusted Since 2005 — 18+ Years of Excellence</div>
+        <h1>Your Health is Our<br><span>Top Priority</span></h1>
+        <p>Experience world-class medical care with compassion, precision, and modern technology. Your wellness journey starts here — we're with you every step of the way.</p>
+        <div class="d-flex flex-wrap gap-3 mb-4">
+          <a href="#appointment" class="btn-primary-custom"><i class="bi bi-calendar2-check"></i> Book Appointment</a>
+          <a href="tel:+15551234567" class="btn-outline-custom"><i class="bi bi-telephone-fill"></i> Call Now</a>
+        </div>
+        <div class="d-flex flex-wrap gap-4 mt-2">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-patch-check-fill" style="color:var(--accent);font-size:1.2rem;"></i>
+            <span style="font-size:0.85rem;color:var(--muted);">Board Certified</span>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-patch-check-fill" style="color:var(--accent);font-size:1.2rem;"></i>
+            <span style="font-size:0.85rem;color:var(--muted);">5000+ Patients</span>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-patch-check-fill" style="color:var(--accent);font-size:1.2rem;"></i>
+            <span style="font-size:0.85rem;color:var(--muted);">24/7 Support</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 d-flex justify-content-center fade-right">
+        <div class="hero-img-wrapper" style="position:relative;display:inline-block;">
+          <div class="doctor-card p-4">
+            <div class="doctor-avatar">
+              <i class="bi bi-person-circle"></i>
+            </div>
+            <div class="text-center mt-3">
+              <div style="font-weight:700;color:var(--dark);font-size:1rem;">Dr. Sarah Mitchell</div>
+              <div style="color:var(--muted);font-size:0.8rem;">MBBS, MD — General & Family Medicine</div>
+              <div class="d-flex justify-content-center gap-1 mt-2">
+                <i class="bi bi-star-fill" style="color:#f59e0b;font-size:0.9rem;"></i>
+                <i class="bi bi-star-fill" style="color:#f59e0b;font-size:0.9rem;"></i>
+                <i class="bi bi-star-fill" style="color:#f59e0b;font-size:0.9rem;"></i>
+                <i class="bi bi-star-fill" style="color:#f59e0b;font-size:0.9rem;"></i>
+                <i class="bi bi-star-fill" style="color:#f59e0b;font-size:0.9rem;"></i>
+                <span style="font-size:0.78rem;color:var(--muted);margin-left:4px;">5.0 (320 reviews)</span>
+              </div>
+            </div>
+          </div>
+          <div class="stat-badge s1">
+            <div style="width:36px;height:36px;background:var(--primary-light);border-radius:8px;display:flex;align-items:center;justify-content:center;"><i class="bi bi-people-fill" style="color:var(--primary);"></i></div>
+            <div><div class="num">5K+</div><div class="lbl">Happy Patients</div></div>
+          </div>
+          <div class="stat-badge s2">
+            <div style="width:36px;height:36px;background:var(--accent-light);border-radius:8px;display:flex;align-items:center;justify-content:center;"><i class="bi bi-trophy-fill" style="color:var(--accent);"></i></div>
+            <div><div class="num" style="color:var(--accent);">18+</div><div class="lbl">Years Experience</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="container">
+    <div class="row gy-2">
+      <div class="col-6 col-md-3">
+        <div class="trust-item"><i class="bi bi-shield-check-fill"></i><span>Licensed & Certified</span></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="trust-item"><i class="bi bi-clock-fill"></i><span>Mon–Sat 8AM–8PM</span></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="trust-item"><i class="bi bi-telephone-fill"></i><span>+1 (555) 123-4567</span></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="trust-item"><i class="bi bi-geo-alt-fill"></i><span>123 Health Avenue, NY</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6 fade-left">
+        <div class="section-label">About MedCare+</div>
+        <h2 class="section-title">Compassionate Care,<br><span>Modern Medicine</span></h2>
+        <div class="divider"></div>
+        <p class="section-sub mb-4">MedCare+ Clinic has been delivering comprehensive, patient-centered healthcare since 2005. We combine the warmth of a family clinic with the precision of modern diagnostics — ensuring every patient receives personalized, evidence-based care.</p>
+        <div class="mission-card">
+          <h5><i class="bi bi-heart-fill me-2"></i>Our Mission</h5>
+          <p>To provide accessible, high-quality healthcare that treats the whole person — not just the condition — in a safe, welcoming environment.</p>
+        </div>
+        <div class="mission-card">
+          <h5><i class="bi bi-eye-fill me-2"></i>Patient Care Philosophy</h5>
+          <p>Every patient deserves honesty, dignity, and undivided attention. We listen first, then diagnose — because understanding you is the beginning of healing you.</p>
+        </div>
+      </div>
+      <div class="col-lg-6 fade-right">
+        <div class="about-visual mb-3">
+          <i class="bi bi-hospital-fill"></i>
+          <p style="color:var(--muted);font-size:0.9rem;">MedCare+ Clinic — Your Neighborhood Health Partner</p>
+        </div>
+        <div class="about-stats">
+          <div class="about-stat"><div class="num">5,000+</div><div class="lbl">Patients Served</div></div>
+          <div class="about-stat"><div class="num">18+</div><div class="lbl">Years of Practice</div></div>
+          <div class="about-stat"><div class="num">98%</div><div class="lbl">Satisfaction Rate</div></div>
+          <div class="about-stat"><div class="num">12+</div><div class="lbl">Specialties Covered</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTOR -->
+<section class="doctor-section" id="doctor">
+  <div class="container">
+    <div class="text-center mb-5 fade-in">
+      <div class="section-label">Meet Your Doctor</div>
+      <h2 class="section-title">Led by an <span>Expert Physician</span></h2>
+      <div class="divider mx-auto"></div>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="doc-card fade-in">
+          <div class="row align-items-center g-0">
+            <div class="col-md-4" style="background:linear-gradient(135deg,var(--primary-light),var(--accent-light));padding:2.5rem;text-align:center;">
+              <div class="doc-photo"><i class="bi bi-person-circle"></i></div>
+              <div class="doc-name">Dr. Sarah Mitchell</div>
+              <div class="doc-qual">MBBS, MD, FACP</div>
+              <div class="mt-2"><span class="doc-spec">General & Family Medicine</span></div>
+              <div class="d-flex justify-content-center gap-1 mt-3">
+                <i class="bi bi-star-fill" style="color:#f59e0b;"></i>
+                <i class="bi bi-star-fill" style="color:#f59e0b;"></i>
+                <i class="bi bi-star-fill" style="color:#f59e0b;"></i>
+                <i class="bi bi-star-fill" style="color:#f59e0b;"></i>
+                <i class="bi bi-star-fill" style="color:#f59e0b;"></i>
+                <span style="color:var(--muted);font-size:0.8rem;"> 5.0</span>
+              </div>
+            </div>
+            <div class="col-md-8" style="padding:2.5rem;">
+              <p style="color:var(--muted);line-height:1.8;margin-bottom:1.5rem;">Dr. Sarah Mitchell is a board-certified physician with over 18 years of clinical experience in general and family medicine. She graduated with honors from Johns Hopkins School of Medicine and completed her residency at NYU Medical Center.</p>
+              <div class="row g-3 mb-3">
+                <div class="col-6">
+                  <div class="exp-badge">
+                    <i class="bi bi-mortarboard-fill"></i>
+                    <div><div class="num">MBBS, MD</div><div class="lbl">Qualification</div></div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="exp-badge">
+                    <i class="bi bi-trophy-fill"></i>
+                    <div><div class="num">18+ Years</div><div class="lbl">Experience</div></div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="exp-badge">
+                    <i class="bi bi-people-fill"></i>
+                    <div><div class="num">5,000+</div><div class="lbl">Patients Treated</div></div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="exp-badge">
+                    <i class="bi bi-patch-check-fill"></i>
+                    <div><div class="num">FACP</div><div class="lbl">Certified Fellow</div></div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div style="font-weight:700;color:var(--dark);font-size:0.88rem;margin-bottom:0.5rem;">Areas of Expertise</div>
+                <span class="expertise-tag">Internal Medicine</span>
+                <span class="expertise-tag">Preventive Care</span>
+                <span class="expertise-tag">Chronic Disease Mgmt</span>
+                <span class="expertise-tag">Pediatric Care</span>
+                <span class="expertise-tag">Women's Health</span>
+                <span class="expertise-tag">Geriatrics</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="container">
+    <div class="text-center mb-5 fade-in">
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-title">Comprehensive <span>Medical Services</span></h2>
+      <div class="divider mx-auto"></div>
+      <p class="section-sub mx-auto">From routine check-ups to specialized consultations, we offer a full range of healthcare services under one roof.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-4 fade-in">
+        <div class="service-card">
+          <div class="service-icon" style="background:#e8f4fd;"><i class="bi bi-heart-pulse" style="color:var(--primary);"></i></div>
+          <h5>General Medicine</h5>
+          <p>Comprehensive consultations for acute illnesses, infections, fever, and general health concerns with personalized treatment plans.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4 fade-in">
+        <div class="service-card">
+          <div class="service-icon" style="background:#e6f7f0;"><i class="bi bi-clipboard2-pulse" style="color:var(--accent);"></i></div>
+          <h5>Preventive Health Checkup</h5>
+          <p>Annual wellness exams, blood panels, screenings, and risk assessments to detect issues before they become serious.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4 fade-in">
+        <div class="service-card">
+          <div class="service-icon" style="background:#fef3c7;"><i class="bi bi-activity" style="color:#d97706;"></i></div>
+          <h5>Chronic Disease Management</h5>
+          <p>Ongoing care for diabetes, hypertension, asthma, thyroid disorders, and other long-term conditions with regular monitoring.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4 fade-in">
+        <div class="service-card">
+          <div class="service-icon" style="background:#fce7f3;"><i class="bi bi-gender-female" style="color:#db2777;"></i></div>
+          <h5>Women's Health</h5>
+          <p>Comprehensive care including gynecological consultations, pregnancy guidance, and hormonal health management.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4 fade-in">
+        <div class="service-card">
+          <div class="service-icon" style="background:#ede9fe;"><i class="bi bi-emoji-smile" style="color:#7c3aed;"></i></div>
+          <h5>Pediatric Care</h5>
+          <p>Gentle, child-friendly medical care for newborns to adolescents — from vaccinations to developmental assessments.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4 fade-in">
+        <div class="service-card">
+          <div class="service-icon" style="background:#fee2e2;"><i class="bi bi-droplet-half" style="color:#dc2626;"></i></div>
+          <h5>Lab Diagnostics</h5>
+          <p>On-site pathology lab with rapid turnaround for blood tests, urine analysis, ECG, and diagnostic imaging referrals.</p>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-4">
+      <a href="#appointment" class="btn-primary-custom"><i class="bi bi-calendar2-check"></i> Book a Consultation</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="reviews">
+  <div class="container">
+    <div class="text-center mb-5 fade-in">
+      <div class="section-label">Patient Stories</div>
+      <h2 class="section-title">What Our <span>Patients Say</span></h2>
+      <div class="divider mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 fade-in">
+        <div class="review-card">
+          <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="review-text">"Dr. Mitchell took the time to truly listen to my concerns. She didn't just prescribe — she educated me about my condition and made a plan that actually works. I've never felt so cared for by a doctor."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">JW</div>
+            <div><div class="reviewer-name">Jennifer Wilson</div><div class="reviewer-tag">Patient since 2019</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-in">
+        <div class="review-card">
+          <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="review-text">"Brought my 3-year-old for his vaccinations. The staff was incredibly gentle and the clinic was spotless. The whole process was smooth and stress-free. Absolutely recommend MedCare+ to every parent!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar" style="background:var(--accent-light);color:var(--accent);">MR</div>
+            <div><div class="reviewer-name">Marcus Reid</div><div class="reviewer-tag">Father of 2, Patient 2021</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-in">
+        <div class="review-card">
+          <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="review-text">"My diabetes was poorly managed for years. After joining MedCare+, Dr. Mitchell redesigned my entire care plan. My HbA1c dropped significantly in just 6 months. Life-changing experience."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar" style="background:#fce7f3;color:#db2777;">SK</div>
+            <div><div class="reviewer-name">Sandra Kim</div><div class="reviewer-tag">Diabetes Patient, 2018</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row justify-content-center mt-4">
+      <div class="col-md-8">
+        <div style="background:white;border-radius:16px;padding:1.5rem 2rem;text-align:center;box-shadow:0 5px 20px rgba(26,110,181,0.07);">
+          <div style="font-size:2.5rem;font-weight:800;color:var(--primary);">4.9 / 5.0</div>
+          <div class="stars my-1" style="font-size:1.3rem;"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+          <div style="color:var(--muted);font-size:0.88rem;">Based on 320+ verified patient reviews on Google & Healthgrades</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMINGS -->
+<section class="timings-section" id="timings">
+  <div class="container">
+    <div class="text-center mb-5 fade-in">
+      <div class="section-label">Clinic Hours</div>
+      <h2 class="section-title">When Can You <span>Visit Us?</span></h2>
+      <div class="divider mx-auto"></div>
+    </div>
+    <div class="row justify-content-center g-4">
+      <div class="col-md-5 fade-in">
+        <div class="timing-card">
+          <div class="timing-header">
+            <i class="bi bi-clock-fill d-block"></i>
+            <h5 style="margin:0;font-weight:700;">Weekly Schedule</h5>
+          </div>
+          <div class="timing-row"><span class="day">Monday</span><span class="time">8:00 AM – 8:00 PM</span><span class="badge-open">Open</span></div>
+          <div class="timing-row"><span class="day">Tuesday</span><span class="time">8:00 AM – 8:00 PM</span><span class="badge-open">Open</span></div>
+          <div class="timing-row"><span class="day">Wednesday</span><span class="time">8:00 AM – 8:00 PM</span><span class="badge-open">Open</span></div>
+          <div class="timing-row"><span class="day">Thursday</span><span class="time">8:00 AM – 8:00 PM</span><span class="badge-open">Open</span></div>
+          <div class="timing-row"><span class="day">Friday</span><span class="time">8:00 AM – 6:00 PM</span><span class="badge-open">Open</span></div>
+          <div class="timing-row"><span class="day">Saturday</span><span class="time">9:00 AM – 4:00 PM</span><span class="badge-open">Open</span></div>
+          <div class="timing-row"><span class="day">Sunday</span><span class="time">Closed</span><span class="badge-closed">Closed</span></div>
+        </div>
+      </div>
+      <div class="col-md-5 fade-in d-flex flex-column gap-3">
+        <div class="emergency-box">
+          <i class="bi bi-telephone-fill" style="font-size:2rem;color:var(--accent);margin-bottom:0.5rem;display:block;"></i>
+          <h5 style="font-weight:700;color:var(--dark);">Emergency Helpline</h5>
+          <p style="color:var(--muted);font-size:0.9rem;margin-bottom:1rem;">For urgent medical concerns outside clinic hours, please call our 24/7 emergency line.</p>
+          <a href="tel:+15551234999" class="btn-primary-custom" style="justify-content:center;"><i class="bi bi-telephone-fill"></i> +1 (555) 123-4999</a>
+        </div>
+        <div style="background:var(--section-bg);border-radius:16px;padding:1.5rem;">
+          <h6 style="font-weight:700;color:var(--dark);margin-bottom:1rem;"><i class="bi bi-info-circle-fill me-2" style="color:var(--primary);"></i>Appointment Policy</h6>
+          <ul style="color:var(--muted);font-size:0.88rem;padding-left:1.2rem;margin:0;">
+            <li style="margin-bottom:6px;">Walk-ins welcome for urgent care</li>
+            <li style="margin-bottom:6px;">Appointments recommended for consultations</li>
+            <li style="margin-bottom:6px;">Cancel at least 4 hours in advance</li>
+            <li>Insurance and self-pay accepted</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="text-center mb-5 fade-in">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Contact <span>Information</span></h2>
+      <div class="divider mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-6 fade-left">
+        <div class="contact-card">
+          <div class="contact-icon" style="background:var(--primary-light);"><i class="bi bi-telephone-fill" style="color:var(--primary);"></i></div>
+          <div class="contact-info">
+            <h6>Phone Number</h6>
+            <a href="tel:+15551234567">+1 (555) 123-4567</a><br>
+            <a href="tel:+15551234568">+1 (555) 123-4568</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon" style="background:#e6f7f0;"><i class="bi bi-whatsapp" style="color:#25d366;"></i></div>
+          <div class="contact-info">
+            <h6>WhatsApp</h6>
+            <a href="https://wa.me/15551234567">+1 (555) 123-4567</a>
+            <p>Chat with us anytime for quick queries</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon" style="background:#fce7f3;"><i class="bi bi-envelope-fill" style="color:#db2777;"></i></div>
+          <div class="contact-info">
+            <h6>Email Address</h6>
+            <a href="mailto:info@medcareplus.com">info@medcareplus.com</a><br>
+            <a href="mailto:appointments@medcareplus.com">appointments@medcareplus.com</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon" style="background:#ede9fe;"><i class="bi bi-geo-alt-fill" style="color:#7c3aed;"></i></div>
+          <div class="contact-info">
+            <h6>Clinic Address</h6>
+            <p>123 Health Avenue, Suite 200<br>Manhattan, New York, NY 10001</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 fade-right">
+        <div class="map-container mb-3">
+          <i class="bi bi-map"></i>
+          <p>123 Health Avenue, Suite 200<br>Manhattan, New York, NY 10001</p>
+          <a href="https://maps.google.com" target="_blank" class="btn-primary-custom">Get Directions</a>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+          <a href="https://wa.me/15551234567" class="btn-outline-custom" style="justify-content:center;font-size:0.85rem;text-decoration:none;"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+          <a href="tel:+15551234567" class="btn-primary-custom" style="justify-content:center;font-size:0.85rem;text-decoration:none;"><i class="bi bi-telephone-fill"></i> Call Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPOINTMENT -->
+<!-- <section class="appt-section" id="appointment">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-5 appt-info fade-left">
+        <div class="section-label">Book Appointment</div>
+        <h2 class="section-title" style="color:white;">Schedule Your<br>Visit Today</h2>
+        <div class="divider" style="background:rgba(255,255,255,0.4);"></div>
+        <p style="color:rgba(255,255,255,0.8);margin-bottom:2rem;">Take the first step towards better health. Book your appointment in minutes — we'll confirm within 2 hours.</p>
+        <div class="appt-feature"><div class="icon"><i class="bi bi-calendar2-check"></i></div><div class="text"><h6>Easy Scheduling</h6><p>Book in under 60 seconds online</p></div></div>
+        <div class="appt-feature"><div class="icon"><i class="bi bi-bell-fill"></i></div><div class="text"><h6>Instant Confirmation</h6><p>Get SMS & email reminder</p></div></div>
+        <div class="appt-feature"><div class="icon"><i class="bi bi-shield-check-fill"></i></div><div class="text"><h6>Secure & Private</h6><p>Your information is 100% safe</p></div></div>
+        <div class="appt-feature"><div class="icon"><i class="bi bi-cash-coin"></i></div><div class="text"><h6>Insurance Accepted</h6><p>Most major plans honored</p></div></div>
+      </div>
+      <div class="col-lg-7 fade-right">
+        <div class="appt-form">
+          <h4 style="font-weight:800;color:var(--dark);margin-bottom:1.5rem;">Book Your Appointment</h4>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label-custom">Full Name *</label>
+              <input type="text" class="form-control-custom" placeholder="Your full name">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-custom">Phone Number *</label>
+              <input type="tel" class="form-control-custom" placeholder="+1 (555) 000-0000">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-custom">Email Address</label>
+              <input type="email" class="form-control-custom" placeholder="your@email.com">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-custom">Date of Birth</label>
+              <input type="date" class="form-control-custom">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-custom">Preferred Date *</label>
+              <input type="date" class="form-control-custom">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-custom">Preferred Time *</label>
+              <select class="form-control-custom">
+                <option>Select time slot</option>
+                <option>8:00 AM – 9:00 AM</option>
+                <option>9:00 AM – 10:00 AM</option>
+                <option>10:00 AM – 11:00 AM</option>
+                <option>11:00 AM – 12:00 PM</option>
+                <option>2:00 PM – 3:00 PM</option>
+                <option>3:00 PM – 4:00 PM</option>
+                <option>4:00 PM – 5:00 PM</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label-custom">Service Required</label>
+              <select class="form-control-custom">
+                <option>General Consultation</option>
+                <option>Preventive Health Checkup</option>
+                <option>Chronic Disease Management</option>
+                <option>Women's Health</option>
+                <option>Pediatric Care</option>
+                <option>Lab Diagnostics</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label-custom">Symptoms / Notes</label>
+              <textarea class="form-control-custom" rows="3" placeholder="Briefly describe your symptoms or reason for visit..."></textarea>
+            </div>
+            <div class="col-12">
+              <button class="btn-primary-custom w-100" onclick="alert('Thank you! Your appointment request has been received. We will confirm within 2 hours.')" style="justify-content:center;font-size:1rem;padding:0.9rem;"><i class="bi bi-calendar2-check"></i> Confirm Appointment</button>
+              <p style="text-align:center;color:var(--muted);font-size:0.78rem;margin-top:0.8rem;margin-bottom:0;"><i class="bi bi-shield-lock"></i> Your information is encrypted and 100% private.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+<!-- WHY CHOOSE US -->
+<section class="why-section" id="why">
+  <div class="container">
+    <div class="text-center mb-5 fade-in">
+      <div class="section-label">Why MedCare+</div>
+      <h2 class="section-title">Why Patients <span>Choose Us</span></h2>
+      <div class="divider mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3 fade-in">
+        <div class="why-card">
+          <div class="why-icon" style="background:var(--primary-light);"><i class="bi bi-award-fill" style="color:var(--primary);"></i></div>
+          <h5>Experienced Doctor</h5>
+          <p>18+ years of clinical expertise with board certification and continuous medical education to stay at the forefront of medicine.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in">
+        <div class="why-card">
+          <div class="why-icon" style="background:var(--accent-light);"><i class="bi bi-heart-pulse-fill" style="color:var(--accent);"></i></div>
+          <h5>Trusted Treatment</h5>
+          <p>Evidence-based medicine with 5,000+ successful cases and a 98% patient satisfaction rate backed by real reviews.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in">
+        <div class="why-card">
+          <div class="why-icon" style="background:#fef3c7;"><i class="bi bi-cash-coin" style="color:#d97706;"></i></div>
+          <h5>Affordable Care</h5>
+          <p>Transparent pricing with no hidden fees. We accept most insurance plans and offer flexible self-pay options.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in">
+        <div class="why-card">
+          <div class="why-icon" style="background:#ede9fe;"><i class="bi bi-cpu-fill" style="color:#7c3aed;"></i></div>
+          <h5>Modern Equipment</h5>
+          <p>State-of-the-art diagnostic tools, digital records, and in-house lab for faster, more accurate results.</p>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-5">
+      <a href="#appointment" class="btn-primary-custom" style="font-size:1rem;padding:0.9rem 2.5rem;"><i class="bi bi-calendar2-check"></i> Book Your Appointment Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-4 col-md-6">
+        <div class="footer-brand mb-3">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:1rem;">
+            <div style="width:40px;height:40px;background:var(--primary);border-radius:10px;display:flex;align-items:center;justify-content:center;"><i class="bi bi-heart-pulse-fill" style="color:white;font-size:1.1rem;"></i></div>
+            <div><span>MedCare<span style="color:var(--accent);">+</span></span><small>CLINIC & HEALTHCARE</small></div>
+          </div>
+        </div>
+        <p>MedCare+ Clinic has been serving the community with compassionate, expert medical care since 2005. Your health, our mission.</p>
+        <div class="footer-social mt-3">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+          <a href="#"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6">
+        <h5>Quick Links</h5>
+        <a class="footer-link" href="#about">About Us</a>
+        <a class="footer-link" href="#doctor">Our Doctor</a>
+        <a class="footer-link" href="#services">Services</a>
+        <a class="footer-link" href="#reviews">Reviews</a>
+        <a class="footer-link" href="#timings">Timings</a>
+        <a class="footer-link" href="#appointment">Appointment</a>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h5>Our Services</h5>
+        <a class="footer-link" href="#">General Medicine</a>
+        <a class="footer-link" href="#">Preventive Checkup</a>
+        <a class="footer-link" href="#">Chronic Disease Care</a>
+        <a class="footer-link" href="#">Women's Health</a>
+        <a class="footer-link" href="#">Pediatric Care</a>
+        <a class="footer-link" href="#">Lab Diagnostics</a>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h5>Contact Us</h5>
+        <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:0.8rem;">
+          <i class="bi bi-geo-alt-fill" style="color:var(--accent);margin-top:2px;flex-shrink:0;"></i>
+          <span style="font-size:0.88rem;color:rgba(255,255,255,0.6);">123 Health Avenue, Suite 200, Manhattan, New York, NY 10001</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:0.6rem;">
+          <i class="bi bi-telephone-fill" style="color:var(--accent);"></i>
+          <a href="tel:+15551234567" style="font-size:0.88rem;color:rgba(255,255,255,0.6);">+1 (555) 123-4567</a>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:0.6rem;">
+          <i class="bi bi-whatsapp" style="color:#25d366;"></i>
+          <a href="https://wa.me/15551234567" style="font-size:0.88rem;color:rgba(255,255,255,0.6);">+1 (555) 123-4567</a>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <i class="bi bi-envelope-fill" style="color:var(--accent);"></i>
+          <a href="mailto:info@medcareplus.com" style="font-size:0.88rem;color:rgba(255,255,255,0.6);">info@medcareplus.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 MedCare+ Clinic. All Rights Reserved. Designed with <i class="bi bi-heart-fill" style="color:#e74c3c;"></i> for better health outcomes.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-in, .fade-left, .fade-right').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
